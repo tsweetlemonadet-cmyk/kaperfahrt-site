@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nobody Survives Midnight, Kleinod Games</title>
+  <meta name="description" content="Scavenge across a harsh desert and build what you need to survive in a world where the dead don’t stay down.">
+  <link rel="canonical" href="https://kleinodgames.com/nobody-survives-midnight/">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="../assets/studio.css">
+  <link rel="stylesheet" href="../assets/endstation.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nobody Survives Midnight">
+  <meta property="og:description" content="Scavenge and build in a hostile world where the dead don’t stay down.">
+  <meta property="og:url" content="https://kleinodgames.com/nobody-survives-midnight/">
+  <meta property="og:image" content="https://kleinodgames.com/assets/endstation-bahnsteig.webp">
+</head>
+<body class="midnight endstation-page">
+  <a class="skip" href="#station-views">Skip to station views</a>
+  <main class="endstation" id="main" data-endstation>
+    <div class="endstation-views" aria-label="Scenes from Endstation 04">
+      <figure class="endstation-view" id="platform" data-view="platform">
+        <img src="../assets/endstation-bahnsteig.webp" width="1600" height="900" alt="Firelight on the sand at Platform 2, next to the blue-lit waiting room at night" fetchpriority="high">
+        <figcaption><span>Endstation 04</span><strong>Platform 2 at night</strong><small>In-game capture</small></figcaption>
+      </figure>
+      <figure class="endstation-view" id="waiting-room" data-view="waiting-room">
+        <img src="../assets/endstation-wartesaal.webp" width="1600" height="900" alt="A warm desk lamp and an open register beside bunks in the dark waiting room" loading="eager">
+        <figcaption><span>Endstation 04</span><strong>The waiting room</strong><small>In-game capture</small></figcaption>
+      </figure>
+      <figure class="endstation-view" id="workshop" data-view="workshop">
+        <img src="../assets/endstation-werkstatt.webp" width="1600" height="900" alt="Tools on a workbench beneath a tall window in Nadja’s workshop" loading="eager">
+        <figcaption><span>Endstation 04</span><strong>Nadja’s workshop</strong><small>In-game capture</small></figcaption>
+      </figure>
+    </div>
+    <header class="station-wayfinding">
+      <a href="../#games">Back to the TV</a>
+      <p>In development</p>
+    </header>
+    <section class="endstation-entry" aria-labelledby="nsm-title">
+      <h1 id="nsm-title">Nobody Survives <em>Midnight</em></h1>
+      <p>Scavenge, build shelter, and try to make it through the night.</p>
+    </section>
+    <footer class="endstation-bottom">
+      <nav id="station-views" class="endstation-switch" aria-label="Views of Endstation 04">
+        <a href="#platform" data-tab="platform">Platform 2</a>
+        <a href="#waiting-room" data-tab="waiting-room">Waiting room</a>
+        <a href="#workshop" data-tab="workshop">Workshop</a>
+      </nav>
+      <a href="../impressum.html">Impressum &amp; Privacy</a>
+    </footer>
+  </main>
+  <script data-studio-menu>
+  (() => {
+    const stage=document.querySelector('[data-endstation]');
+    const tabs=[...stage.querySelectorAll('[data-tab]')];
+    const views=[...stage.querySelectorAll('[data-view]')];
+    const nav=stage.querySelector('#station-views');
+    nav.setAttribute('role','tablist');
+    nav.setAttribute('aria-orientation','horizontal');
+    tabs.forEach(tab=>{tab.id=tab.dataset.tab+'-tab';tab.setAttribute('role','tab');tab.setAttribute('aria-controls',tab.dataset.tab);});
+    views.forEach(view=>{view.setAttribute('role','tabpanel');view.setAttribute('aria-labelledby',view.dataset.view+'-tab');});
+    function show(i,focus=false){
+      const name=tabs[i].dataset.tab;
+      stage.dataset.active=name;
+      tabs.forEach((tab,k)=>{tab.setAttribute('aria-selected',String(k===i));tab.tabIndex=k===i?0:-1;});
+      views.forEach(view=>view.hidden=view.dataset.view!==name);
+      if(focus)tabs[i].focus({preventScroll:true});
+    }
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener('click',event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();show(i);}});
+      tab.addEventListener('keydown',event=>{
+        let next;
+        if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(i+1)%tabs.length;
+        if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(i+tabs.length-1)%tabs.length;
+        if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(event.key===' ')next=i;
+        if(next!==undefined){event.preventDefault();show(next,true);}
+      });
+    });
+    const direct=tabs.findIndex(tab=>location.hash==='#'+tab.dataset.tab);
+    show(Math.max(0,direct));
+  })();
+  </script>
+</body>
+</html>
