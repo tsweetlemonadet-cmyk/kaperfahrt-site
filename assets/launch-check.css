@@ -40,7 +40,7 @@ h2{font-size:clamp(27px,4.4vw,40px);line-height:1.2;color:var(--cream);margin-bo
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,148,82,.55),inset 0 1px 0 rgba(255,255,255,.35);color:var(--hull)}
 
 /* hero */
-.hero{padding:clamp(28px,4vw,44px) 0 clamp(40px,6vw,64px);text-align:center}
+.hero{overflow-x:clip;padding:clamp(28px,4vw,44px) 0 clamp(40px,6vw,64px);text-align:center}
 h1{font-size:clamp(29px,4.9vw,50px);line-height:1.14;color:var(--cream)}
 h1 span,.letter h2 span{display:block}
 .lede{font-size:clamp(19px,2.2vw,22px);max-width:40rem;margin:20px auto 14px}
@@ -109,6 +109,7 @@ h1 span,.letter h2 span{display:block}
 .board{padding:clamp(22px,4vw,40px);border:14px solid #24140a;border-radius:10px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 2px,transparent 2px,transparent 140px),linear-gradient(160deg,#4a2d15,#37210e);box-shadow:inset 0 0 46px rgba(0,0,0,.55),0 24px 55px rgba(0,0,0,.5)}
 .notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;text-align:left}
 .notes li{position:relative;background:linear-gradient(165deg,#EDDFBC,var(--sand));color:var(--ink);padding:36px 22px 24px;box-shadow:0 12px 26px rgba(0,0,0,.45);font-size:17.5px;line-height:1.55;transition:transform .25s ease}
+.notes a{color:var(--ox);font-weight:700}
 .notes li:nth-child(1){transform:rotate(-1.2deg);border-radius:10px 5px 11px 6px}
 .notes li:nth-child(2){transform:rotate(1deg);border-radius:6px 11px 5px 10px}
 .notes li:nth-child(3){transform:rotate(-.8deg);border-radius:11px 6px 10px 5px}
