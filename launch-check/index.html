@@ -12,51 +12,57 @@
 <meta property="og:image" content="https://kleinodgames.com/assets/studio-share.png">
 <meta property="og:url" content="https://kleinodgames.com/launch-check/">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f4a86a">
+<link rel="preload" as="font" href="../assets/fonts/alegreya-sans-500.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/launch-check.css">
 </head>
-<body>
-
+<body class="lc">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ok" viewBox="0 0 24 24"><path d="M4.5 13.2c2 1.6 3.3 3.2 4.6 5.3 2.6-5.2 5.8-9.2 10.6-13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="no" viewBox="0 0 24 24"><path d="M5.5 5.2c4.2 4.3 8.3 8.6 13.3 13.4M18.9 5.6C14.3 9.5 9.9 13.8 5.3 18.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
 </svg>
 
-<div class="wrap">
-  <header class="house">
-    <a class="house-name" href="../">Kleinod</a>
-    <nav aria-label="Kleinod">
-      <a href="../">Games</a>
-      <a href="#top" aria-current="page">Launch Check</a>
-    </nav>
-    <a class="house-mail" href="#send">kleinodgames@gmail.com</a>
-  </header>
-</div>
-
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <span class="hand">Launch day, on a PC you have never seen</span>
-    <figure class="review">
-      <div class="review-head">
-        <span class="review-mark"><svg class="mark" aria-hidden="true"><use href="#no"/></svg></span>
-        <div><strong>Not recommended</strong><span class="review-time">0.1 hours played</span></div>
-      </div>
-      <blockquote>Crashes on startup. Refunded.</blockquote>
-    </figure>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="sign" href="./" aria-current="page"><b>Kleinod</b><span>Launch Check</span></a>
+  <nav class="keep" aria-label="Main">
+    <a href="../">Our games</a>
+    <a href="#report">Example report</a>
+    <a href="#send">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band dawn open">
+  <div class="wide">
     <h1><span>You tested your game on one PC.</span> <span>Your players own a different one.</span></h1>
-    <p class="lede">If your game won't start on a player's PC, you don't get a bug report. You get a refund and a review like this one. Your first ten reviews become the score every visitor sees. And you can't fix what you can't reproduce.</p>
-    <p class="lede offer">Launch Check shows you before launch day whether your Steam build starts, where it crashes and how fast it runs on your players' setups.</p>
+    <div class="pitch">
+      <div>
+        <p class="lead">If your game won't start on a player's PC, you don't get a bug report. You get a refund and a review like this one. Your first ten reviews become the score every visitor sees. And you can't fix what you can't reproduce.</p>
+        <p class="lead">Launch Check shows you before launch day whether your Steam build starts, where it crashes and how fast it runs on your players' setups.</p>
+        <div class="acts"><a class="go" href="#send">Send us your Steam page</a><a class="go quiet" href="#report">See an example report</a></div>
+        <p class="note">€49 per check. No source code needed.</p>
+      </div>
+      <figure class="review">
+        <figcaption>Launch day, on a PC you have never seen</figcaption>
+        <div class="slip">
+          <div class="review-head">
+            <span class="review-mark"><svg class="tick" aria-hidden="true"><use href="#no"/></svg></span>
+            <div><strong>Not recommended</strong><span>0.1 hours played</span></div>
+          </div>
+          <blockquote>Crashes on startup. Refunded.</blockquote>
+        </div>
+      </figure>
+    </div>
     <p class="claim">Tested on the graphics card generations of 71%, the memory sizes of 98%, the CPU core counts of 97%, the Windows versions of 93% and the screen resolutions of 91% of Steam players.<a class="fn" href="#coverage" aria-label="Source for these numbers">*</a></p>
-    <a class="btn" href="#send">Send us your Steam page</a>
-    <p class="hero-note">€49 per check. No source code needed. <a href="#report">See an example report</a></p>
   </div>
 </section>
 
-<section class="band center" id="report" aria-labelledby="rep-title">
-  <div class="wrap">
+<section class="band seaband" id="report" aria-labelledby="rep-title">
+  <div class="wide">
     <h2 id="rep-title">This is what you get back</h2>
-    <div class="board">
-    <div class="paper report">
+    <div class="report">
       <div class="stamp">Not ready<small>1 crash found</small></div>
       <div class="rep-head">
         <h3>Example report</h3>
@@ -74,21 +80,21 @@
         <tbody>
           <tr>
             <th scope="row">Entry gaming PC<small>4 cores, 8 GB, RTX 20 class</small></th>
-            <td data-l="Starts"><svg class="mark ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
-            <td data-l="Runs stable"><svg class="mark ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
+            <td data-l="Starts"><svg class="tick ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
+            <td data-l="Runs stable"><svg class="tick ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
             <td data-l="Avg fps (1% low)" class="num">41 <span>(26)</span></td>
           </tr>
           <tr class="finding"><td colspan="4"><b>Stutter.</b> 16 visible hitches in five minutes, mostly while new areas load.</td></tr>
           <tr>
             <th scope="row">Mainstream gaming PC<small>6 cores, 16 GB, RTX 40 class</small></th>
-            <td data-l="Starts"><svg class="mark ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
-            <td data-l="Runs stable"><svg class="mark ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
+            <td data-l="Starts"><svg class="tick ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
+            <td data-l="Runs stable"><svg class="tick ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
             <td data-l="Avg fps (1% low)" class="num">81 <span>(56)</span></td>
           </tr>
           <tr class="failed">
             <th scope="row">High-end gaming PC<small>6 cores, 16 GB, RTX 30 class</small></th>
-            <td data-l="Starts"><svg class="mark ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
-            <td data-l="Runs stable"><svg class="mark no" role="img" aria-label="no"><use href="#no"/></svg></td>
+            <td data-l="Starts"><svg class="tick ok" role="img" aria-label="yes"><use href="#ok"/></svg></td>
+            <td data-l="Runs stable"><svg class="tick no" role="img" aria-label="no"><use href="#no"/></svg></td>
             <td data-l="Avg fps (1% low)" class="num">105 <span>(75)</span></td>
           </tr>
           <tr class="finding"><td colspan="4"><b>Crash.</b> 3:32 into play, when the weather turns into a storm.</td></tr>
@@ -96,14 +102,11 @@
       </table>
       <div class="rep-foot">
         <p><b>Fix first:</b> the crash in the storm, then the stutter.<br><b>Suggested minimum specs:</b> 4 cores, 8 GB memory, GeForce GTX 1660 or Radeon RX 6600.</p>
-        <div class="scribble">
-          <svg viewBox="0 0 52 50" aria-hidden="true"><path d="M46 44C26 40 12 28 11 6M11 6l-7 10M11 6l10 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Everyone with this setup crashes in the first storm. Better you read it here than in a review.
-        </div>
+        <p class="margin-note">Everyone with this setup crashes in the first storm. Better you read it here than in a review.</p>
       </div>
     </div>
-    <p class="full-report"><a class="btn" href="example-report.pdf">Read the full example report (PDF)</a></p>
-    <span class="hand board-hand">In every report</span>
+    <div class="acts full-report"><a class="go" href="example-report.pdf">Read the full example report (PDF)</a></div>
+    <h2 class="sub">In every report</h2>
       <ul class="notes">
         <li><h3>Does it start?</h3>Yes or no for each setup, and how far it got.</li>
         <li><h3>Does it crash?</h3>Every crash and freeze, with a screenshot, the game's log and the Windows crash report.</li>
@@ -114,25 +117,23 @@
         <li><h3>Your system requirements</h3>Minimum and recommended specs, ready to paste into your Steam page.</li>
         <li><h3>A file for your coding agent</h3>All findings in a format your AI coding tool can read and work through. <a href="example-findings-for-coding-agent.txt">See an example</a></li>
       </ul>
+  </div>
+</section>
+
+<section class="band letter">
+  <div class="wide two">
+    <h2><span>Publishers have a QA lab.</span> <span>We have our own PC.</span></h2>
+    <div>
+      <p class="lead">I make Kaperfahrt, a pirate sandbox, on my own. It is out now on Steam.</p>
+      <p class="lead">Launch Check is the test I wanted before my own launch.</p>
+      <p class="from">From one solo developer to another<br>Leon, Kleinod</p>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap narrow">
-    <div class="paper ruled letter">
-      <span class="hand">From one solo developer to another</span>
-      <h2><span>Publishers have a QA lab.</span> <span>We have our own PC.</span></h2>
-      <p><span class="drop">I</span> make Kaperfahrt, a pirate sandbox, on my own. It is out now on Steam.</p>
-      <p>Launch Check is the test I wanted before my own launch.</p>
-      <div class="sign"><span>Leon, Kleinod</span><div class="seal" aria-hidden="true">K</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap narrow">
-    <h2 class="center">Good to know</h2>
+<section class="band seaband">
+  <div class="wide know">
+    <h2>Good to know</h2>
     <ul class="promises">
       <li id="coverage"><strong>Coverage</strong><span>Shares of players in Steam's Hardware Survey, November 2026: the graphics card generations we test (GeForce GTX 16 and RTX 20 to 50, Radeon RX 6000 and 7000), memory from 8 GB, CPUs from 4 cores, Windows 10 and 11, seven screen resolutions from 1366×768 to 4K. Each number counts one part of the setup. Frame rates vary between cards of the same generation.</span></li>
       <li><strong>Games</strong><span>Windows games on Steam. The engine doesn't matter.</span></li>
@@ -146,28 +147,23 @@
   </div>
 </section>
 
-<section class="call" id="send">
-  <div class="wrap">
-    <div class="call-box">
-      <span class="hand">Launching soon?</span>
-      <h2>Send us your Steam page</h2>
-      <p>One email is enough: the link to your game and your launch date. We reply with the payment link and ask for your key.</p>
-      <a class="btn" href="mailto:kleinodgames@gmail.com?subject=Launch%20Check%20for%20my%20game&amp;body=Steam%20page%3A%20%0ALaunch%20date%3A%20%0A">Write the email</a>
-      <p class="addr">or write to <a href="mailto:kleinodgames@gmail.com">kleinodgames@gmail.com</a></p>
-    </div>
+<section class="band dawn call" id="send">
+  <div class="wide">
+    <h2><span>Launching soon?</span> <span>Send us your Steam page</span></h2>
+    <p class="lead">One email is enough: the link to your game and your launch date. We reply with the payment link and ask for your key.</p>
+    <div class="acts"><a class="go" href="mailto:kleinodgames@gmail.com?subject=Launch%20Check%20for%20my%20game&amp;body=Steam%20page%3A%20%0ALaunch%20date%3A%20%0A">Write the email</a></div>
+    <p class="note">or write to <a href="mailto:kleinodgames@gmail.com">kleinodgames@gmail.com</a></p>
   </div>
 </section>
 </main>
-
-<footer>
-  <p>Launch Check is run by Kleinod, a one-person studio from Germany.</p>
-  <nav>
-    <a href="../kaperfahrt/">Kaperfahrt, our game</a>
-    <a href="mailto:kleinodgames@gmail.com">Email</a>
-    <a href="terms.html">Terms</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="../impressum.html">Impressum</a>
-  </nav>
+<footer class="foot">
+  <div class="wide">
+    <a class="sign" href="./"><b>Kleinod</b><span>Launch Check</span></a>
+    <nav aria-label="Launch Check">
+      <a href="../kaperfahrt/">Kaperfahrt, our game</a><a href="mailto:kleinodgames@gmail.com">Email</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="../impressum.html">Impressum</a>
+    </nav>
+    <p>Launch Check is run by Kleinod, a one-person studio from Germany.</p>
+  </div>
 </footer>
 </body>
 </html>

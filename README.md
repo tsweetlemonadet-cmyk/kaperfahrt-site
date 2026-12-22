@@ -8,12 +8,12 @@ English studio homepage and three game pages. No build step or runtime dependenc
 | `/kaperfahrt/` | Kaperfahrt with trailer, the 23 captains, roadmap and Steam links |
 | `/infect-everything/` | Infect Everything, with a small browser toy on the illustrated map |
 | `/nobody-survives-midnight/` | Nobody Survives Midnight and the three Endstation 04 captures |
-| `/launch-check/` | Launch Check service page with example report, terms and privacy. Uses its own `assets/launch-check.css` |
+| `/launch-check/` | Launch Check service page with example report, terms and privacy. Adds `assets/launch-check.css` to the shared stylesheet |
 | `/press.html` | Kaperfahrt press kit, retained at its existing address |
 | `/games-like-sid-meiers-pirates.html` | Kaperfahrt comparison article, retained at its existing address |
 | `/impressum.html` | Legal and privacy notice |
 
-All other pages share `assets/site.css`. Fonts are self-hosted in `assets/fonts`, so no page
+All pages share `assets/site.css`. Fonts are self-hosted in `assets/fonts`, so no page
 calls a third party. Scripts are optional: without them, without WebGL or with
 reduced motion the pages show still pictures.
 
