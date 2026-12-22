@@ -2,159 +2,114 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kleinod Games, Independent Game Studio</title>
-  <meta name="description" content="Kleinod Games is an independent game studio from Germany. Explore Kaperfahrt, Infect Everything, and Nobody Survives Midnight.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kleinod Games, independent game studio from Germany</title>
+  <meta name="description" content="Kleinod Games is an independent game studio from Germany. Explore Kaperfahrt, Infect Everything and Nobody Survives Midnight.">
   <link rel="canonical" href="https://kleinodgames.com/">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="assets/studio.css">
-  <link rel="stylesheet" href="assets/title-screen.css?v=full-bleed">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#f07a1d">
+  <link rel="preload" as="font" href="assets/fonts/alegreya-sans-500.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kleinod Games">
-  <meta property="og:description" content="An independent game studio from Germany. Explore our games.">
+  <meta property="og:description" content="Forgotten classics, rebuilt in Germany. Explore our games.">
   <meta property="og:url" content="https://kleinodgames.com/">
   <meta property="og:image" content="https://kleinodgames.com/assets/studio-share.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"Kleinod Games","url":"https://kleinodgames.com/"}
+    {"@context":"https://schema.org","@type":"Organization","name":"Kleinod Games","url":"https://kleinodgames.com/","logo":"https://kleinodgames.com/assets/kleinod-games-logo-dark.png"}
   </script>
   <script>
     // Keep old links to sections of the former Kaperfahrt homepage working.
-    if (location.hash === '#trailer' || location.hash === '#launch') {
-      location.replace('./kaperfahrt/' + location.search + location.hash);
-    }
+    if (location.hash === '#trailer' || location.hash === '#launch') location.replace('./kaperfahrt/' + location.search + location.hash);
   </script>
 </head>
-<body class="title-page">
-  <a class="skip" href="#games" data-skip-navigation>Skip to game selection</a>
-  <main class="title-screen" data-menu data-world="kaperfahrt" id="main">
-    <h1 class="visually-hidden">Kleinod Games</h1>
-    <div class="studio-stage" data-stage>
-      <img class="crt-front" src="assets/kleinod-intro-crt.webp" alt="" width="1600" height="900" decoding="async">
-      <div class="tv-glass" data-glass>
-        <div class="scenes" aria-hidden="true">
-            <img class="scene is-active" data-scene="kaperfahrt" src="assets/kaperfahrt-title-scene.webp" alt="" width="998" height="1080" decoding="async">
-            <img class="scene" data-scene="infect" src="assets/infect-everything-key-art.webp" alt="" width="1536" height="864" decoding="async">
-            <img class="scene" data-scene="midnight" src="assets/nobody-survives-midnight-key-art.webp" alt="" width="1536" height="864" decoding="async">
-          </div>
-        <div class="tv-screen">
-          <header class="tv-station">
-            <img src="assets/kleinod-games-logo-light.png" alt="Kleinod Games" width="3259" height="1375">
-            <span class="screen-osd" aria-hidden="true">On air</span>
-          </header>
-          <div class="tv-program">
-            <section class="world-menu" id="games" aria-labelledby="menu-title">
-      <div class="menu-plaque"><h2 id="menu-title">Select a channel</h2></div>
-      <div class="world-choices" data-choices>
-        <a id="tab-kaperfahrt" class="world-choice current" href="kaperfahrt/" data-choice="kaperfahrt"><strong>Kaperfahrt</strong></a>
-        <a id="tab-infect" class="world-choice" href="infect-everything/" data-choice="infect"><strong>Infect Everything</strong></a>
-        <a id="tab-midnight" class="world-choice" href="nobody-survives-midnight/" data-choice="midnight"><strong>Nobody Survives Midnight</strong></a>
-      </div>
-    </section>
-            <div class="title-details">
-      <article id="panel-kaperfahrt" class="title-panel" data-panel="kaperfahrt">
-        <p class="world-context">Out now</p>
-        <h2 class="world-title">Kaperfahrt</h2>
-        <p class="world-pitch">Capture ships, build a fleet, and shake up a living Caribbean.</p>
-        <div class="world-actions"><a class="world-enter" href="kaperfahrt/">Enter Kaperfahrt</a><a class="world-more" href="kaperfahrt/#trailer">Trailer</a></div>
-      </article>
-      <article id="panel-infect" class="title-panel" data-panel="infect" hidden>
-        <p class="world-context">In development</p>
-        <h2 class="world-title infect-wordmark">Infect <span>Everything</span></h2>
-        <p class="world-pitch">Choose where Patient Zero appears. Watch a single zombie become a horde in a city after dark.</p>
-        <div class="world-actions"><a class="world-enter" href="infect-everything/">Enter Infect Everything</a></div>
-      </article>
-      <article id="panel-midnight" class="title-panel" data-panel="midnight" hidden>
-        <p class="world-context">In development</p>
-        <h2 class="world-title midnight-wordmark">Nobody Survives <span>Midnight</span></h2>
-        <p class="world-pitch">Dig through the dunes, build shelter, and try to make it through the night.</p>
-        <div class="world-actions"><a class="world-enter" href="nobody-survives-midnight/">Enter Nobody Survives Midnight</a></div>
-      </article>
+<body>
+  <a class="skip" href="#games">Skip to the games</a>
+  <canvas data-world="0" data-assets="assets/" aria-hidden="true"></canvas>
+  <header class="top" style="color:var(--plum)">
+    <div>
+      <a class="mark" href="./"><img src="assets/studio/logo-dark.webp" alt="Kleinod Games" width="640" height="240"></a>
+      <h1>Forgotten classics, rebuilt in Germany.</h1>
     </div>
+    <nav aria-label="Main">
+      <a href="kaperfahrt/">Kaperfahrt</a>
+      <a href="infect-everything/">Infect Everything</a>
+      <a href="nobody-survives-midnight/">Nobody Survives Midnight</a>
+      <a href="#studio">Studio</a>
+      <a href="press.html">Press</a>
+    </nav>
+  </header>
+  <main id="games">
+    <section class="world sunset" data-scene id="kaperfahrt" aria-labelledby="t-kaper">
+      <div class="still"><img src="assets/worlds/sunset.webp" srcset="assets/worlds/sunset-s.webp 1200w, assets/worlds/sunset.webp 2400w" sizes="150vh" alt="" width="2400" height="1600" fetchpriority="high"></div>
+      <div class="say">
+        <h2 class="logo" id="t-kaper"><img src="assets/kaperfahrt/logo.webp" alt="Kaperfahrt" width="900" height="691"></h2>
+        <div class="word">
+          <p>Capture ships, build a fleet and shake up a living Caribbean.</p>
+          <div class="acts">
+            <a class="go" href="https://store.steampowered.com/app/4943150/?utm_source=website&amp;utm_campaign=studio&amp;utm_content=home_hero">Buy on Steam</a>
+            <a class="go quiet" href="kaperfahrt/">Explore the game</a>
           </div>
-          <p class="screen-foot" data-art-note hidden>Concept art, not gameplay</p>
         </div>
       </div>
-      <div class="cold-open" aria-hidden="true"><img src="assets/kleinod-intro-room.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
-      <button class="intro-control" data-intro-control type="button" hidden>Skip intro</button>
-    </div>
-    <footer class="title-foot"><span>Independent game studio in Germany</span><nav aria-label="Studio"><a href="mailto:kleinodgames@gmail.com">Contact</a><a href="impressum.html">Impressum &amp; Privacy</a></nav></footer>
+    </section>
+    <section class="world rain" data-scene id="infect-everything" aria-labelledby="t-infect">
+      <div class="still"><img src="assets/infect-everything-key-art.webp" alt="" width="1536" height="864" loading="lazy"></div>
+      <div class="say">
+        <h2 id="t-infect"><span>Infect</span> <span>Everything</span></h2>
+        <p>New York, 1950s. Choose where Patient Zero appears and watch a single zombie become a horde.</p>
+        <div class="acts"><a class="go" href="infect-everything/">Start an outbreak</a></div>
+        <small class="note">In development. Concept art, not gameplay.</small>
+      </div>
+    </section>
+    <section class="world night" data-scene id="nobody-survives-midnight" aria-labelledby="t-midnight">
+      <div class="still"><img src="assets/nobody-survives-midnight-key-art.webp" alt="" width="1536" height="864" loading="lazy"></div>
+      <div class="say">
+        <h2 id="t-midnight"><span>Nobody</span> <span>Survives</span> <span>Midnight</span></h2>
+        <p>Dig through the dunes, build shelter, and try to make it through the night.</p>
+        <div class="acts"><a class="go" href="nobody-survives-midnight/">See Endstation 04</a></div>
+        <small class="note">In development. Concept art, not gameplay.</small>
+      </div>
+    </section>
   </main>
-  <script data-studio-menu>
-    (() => {
-      const menu = document.querySelector('[data-menu]');
-      const choices = [...menu.querySelectorAll('[data-choice]')];
-      const panels = [...menu.querySelectorAll('[data-panel]')];
-      const scenes = [...menu.querySelectorAll('[data-scene]')];
-      const stage = menu.querySelector('[data-stage]');
-      const glass = menu.querySelector('[data-glass]');
-      const intro = menu.querySelector('[data-intro-control]');
-      const skipNav = document.querySelector('[data-skip-navigation]');
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const note = menu.querySelector('[data-art-note]');
-      let active = 0, timer;
-      menu.querySelector('[data-choices]').setAttribute('role','tablist');
-      menu.querySelector('[data-choices]').setAttribute('aria-label','Games');
-      menu.querySelector('[data-choices]').setAttribute('aria-orientation','vertical');
-      for (const tab of choices) {
-        tab.setAttribute('role','tab');
-        tab.setAttribute('aria-controls','panel-'+tab.dataset.choice);
-      }
-      for (const panel of panels) {
-        panel.setAttribute('role','tabpanel');
-        panel.setAttribute('aria-labelledby','tab-'+panel.dataset.panel);
-        panel.tabIndex = 0;
-      }
-      function activate(i, focus = false) {
-        const name = choices[i].dataset.choice;
-        menu.dataset.world = name;
-        active=i;
-        note.hidden=i===0;
-        choices.forEach((tab,k) => {
-          tab.classList.toggle('current', i===k);
-          tab.setAttribute('aria-selected', String(i===k));
-          tab.tabIndex = i===k ? 0 : -1;
-        });
-        panels.forEach(panel => panel.hidden = panel.dataset.panel !== name);
-        scenes.forEach(scene => scene.classList.toggle('is-active',scene.dataset.scene === name));
-        if (focus) choices[i].focus({preventScroll:true});
-      }
-      choices.forEach((tab,i) => {
-        tab.addEventListener('click', event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); activate(i); } });
-        tab.addEventListener('keydown', event => {
-          const key = event.key;
-          let next;
-          if (key === 'ArrowDown' || key === 'ArrowRight') next=(i+1)%choices.length;
-          if (key === 'ArrowUp' || key === 'ArrowLeft') next=(i+choices.length-1)%choices.length;
-          if (key === 'Home') next=0;
-          if (key === 'End') next=choices.length-1;
-          if (key === ' ') next=i;
-          if (next !== undefined) { event.preventDefault(); activate(next,true); }
-        });
-      });
-      function end(focus = false) {
-        window.clearTimeout(timer);
-        stage.classList.remove('is-intro');
-        glass.inert = false;
-        intro.textContent = 'Replay intro';
-        if (focus) choices[active].focus({preventScroll:true});
-      }
-      function start() {
-        if (motion.matches) return;
-        intro.textContent = 'Skip intro';
-        glass.inert = true;
-        stage.classList.add('is-intro');
-        timer = window.setTimeout(end, 1900);
-      }
-      intro.hidden = motion.matches;
-      intro.addEventListener('click', () => {
-        if (stage.classList.contains('is-intro')) end(true);
-        else start();
-      });
-      skipNav.addEventListener('click', event => { event.preventDefault(); end(true); });
-      motion.addEventListener('change', event => { intro.hidden = event.matches; if (event.matches) end(); });
-      activate(0);
-      if (!motion.matches) start();
-    })();
-  </script>
+  <nav class="evening" aria-label="Games by time of night" data-evening>
+    <ol>
+      <li><i></i><a href="#kaperfahrt"><time>7:42 pm</time>Kaperfahrt</a></li>
+      <li><a href="#infect-everything"><time>11:26 pm</time>Infect Everything</a></li>
+      <li><a href="#nobody-survives-midnight"><time>12:00 am</time>Nobody Survives Midnight</a></li>
+    </ol>
+  </nav>
+  <section class="band dawn" id="studio" data-after-worlds>
+    <div class="wide">
+      <div class="two">
+        <div>
+          <h2>Kleinod is German for a small treasure.</h2>
+          <p class="lead">Kleinod Games is an independent studio from Germany. It exists because a pirate game from 2004 ate a childhood’s worth of summers and never got a worthy successor.</p>
+          <p class="lead">Kaperfahrt is that successor. It is out now, and it keeps growing with every update.</p>
+          <div class="acts"><a class="go" href="mailto:kleinodgames@gmail.com">Write to the studio</a><a class="go quiet" href="press.html">Press kit</a></div>
+        </div>
+        <div class="tv"><video src="assets/studio/ident.mp4" poster="assets/studio/ident.webp" width="1120" height="630" muted playsinline preload="none" data-play-once aria-label="An old computer monitor flickers on and shows the Kleinod Games logo"></video></div>
+      </div>
+      <div class="news">
+        <header><h2>Fresh from the shipyard</h2><a href="https://store.steampowered.com/news/app/4943150/">All Kaperfahrt news on Steam</a></header>
+        <ul>
+          <li><a href="https://store.steampowered.com/news/app/4943150/view/777597495540713218"><img src="assets/kaperfahrt/update-1-2-1.webp" alt="" width="800" height="450" loading="lazy"><h3>1.2.1, Full Sail into 2027</h3><p>Set your own sailing speed, and watch for snow at sea.</p></a></li>
+          <li><a href="https://store.steampowered.com/news/app/4943150/view/777597495540712551"><img src="assets/kaperfahrt/update-1-2.webp" alt="" width="800" height="450" loading="lazy"><h3>1.2, Act II: Nameless</h3><p>The main story sails on with its second act.</p></a></li>
+          <li><a href="https://store.steampowered.com/news/app/4943150/view/685272972590580370"><img src="assets/kaperfahrt/update-1-1.webp" alt="" width="800" height="450" loading="lazy"><h3>1.1, The Siege Rework</h3><p>Land your crew, take the batteries and storm the town.</p></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="wide">
+      <img src="assets/studio/logo-light.webp" alt="Kleinod Games" width="640" height="240" loading="lazy">
+      <nav aria-label="Studio">
+        <a href="kaperfahrt/">Kaperfahrt</a><a href="infect-everything/">Infect Everything</a><a href="nobody-survives-midnight/">Nobody Survives Midnight</a><a href="press.html">Press kit</a><a href="mailto:kleinodgames@gmail.com">Contact</a><a href="impressum.html">Impressum &amp; Privacy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="assets/js/world.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </body>
 </html>

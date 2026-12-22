@@ -2,98 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Infect Everything, Kleinod Games</title>
   <meta name="description" content="Choose where Patient Zero appears and turn one zombie into a horde in a noir take on 1950s New York.">
   <link rel="canonical" href="https://kleinodgames.com/infect-everything/">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="../assets/studio.css">
-  <link rel="stylesheet" href="../assets/infect-noir.css">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="preload" as="font" href="../assets/fonts/alegreya-sans-500.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Infect Everything">
-  <meta property="og:description" content="Turn one zombie into a horde in a noir take on 1950s New York.">
+  <meta property="og:title" content="Infect Everything, Kleinod Games">
+  <meta property="og:description" content="Choose where Patient Zero appears and turn one zombie into a horde in a noir take on 1950s New York.">
   <meta property="og:url" content="https://kleinodgames.com/infect-everything/">
   <meta property="og:image" content="https://kleinodgames.com/assets/infect-everything-share.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="infect noir-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <main class="noir-stage" id="main" data-noir>
-    <img class="noir-backdrop" src="../assets/infect-noir-console.webp" alt="" width="1600" height="900" fetchpriority="high">
-    <div class="noir-layout">
-      <section class="noir-console" aria-labelledby="game-title">
-        <h1 id="game-title">Infect <span>Everything</span></h1>
-        <nav class="noir-controls" aria-label="Infect Everything views">
-          <div data-tabs>
-            <a href="#street-feed" data-tab="street-feed">Street feed</a>
-            <a href="#block-map" data-tab="block-map">Block map</a>
-            <a href="#case-notes" data-tab="case-notes">Case notes</a>
-          </div>
-        </nav>
-      </section>
-      <div class="noir-content">
-        <section class="noir-view noir-street" id="street-feed" data-view="street-feed" aria-label="Street feed">
-          <p>New York, 1950s</p>
-          <h2>It starts with one bite.</h2>
-          <p>Choose where Patient Zero appears. Watch a single zombie become a horde.</p>
-          <small>Concept art, not gameplay</small>
-        </section>
-        <section class="noir-view noir-map" id="block-map" data-view="block-map" aria-label="Block map">
-          <header class="noir-section-head"><p>Block map</p><h2>Lower East Side</h2></header>
-          <figure class="noir-atlas">
-            <img src="../assets/infect-block-map.webp" alt="Illustrated street plan of the Lower East Side, with one city block circled" width="1600" height="900" loading="eager">
-            <figcaption>Illustrated map, not gameplay</figcaption>
-          </figure>
-          <p class="noir-map-note">Pull back from the street to follow how one bite becomes a chain reaction.</p>
-        </section>
-        <section class="noir-view noir-file" id="case-notes" data-view="case-notes" aria-label="Case notes">
-          <header class="noir-section-head"><p>Case notes</p><h2>Patient Zero</h2></header>
-          <div class="noir-dossier">
-            <div class="noir-report">
-              <p>Field report</p>
-              <dl>
-                <div><dt>Origin</dt><dd>You choose the street where the outbreak starts.</dd></div>
-                <div><dt>Spread</dt><dd>Each newly turned zombie goes looking for its next bite.</dd></div>
-                <div><dt>Observation</dt><dd>Follow the outbreak from above or drop to street level.</dd></div>
-              </dl>
-            </div>
-            <figure class="noir-print"><img src="../assets/infect-case-photo.webp" alt="A lone figure caught in the light on a wet street" width="435" height="510" loading="lazy"><figcaption>Concept art</figcaption></figure>
-          </div>
-        </section>
+<body class="i">
+  <a class="skip" href="#outbreak">Skip to the map</a>
+  <canvas data-world="1" data-assets="../assets/" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="mark" href="../"><img src="../assets/studio/logo-light.webp" alt="Kleinod Games" width="640" height="240"></a>
+    <nav aria-label="Main"><a href="../kaperfahrt/">Kaperfahrt</a><a href="../infect-everything/" aria-current="page">Infect Everything</a><a href="../nobody-survives-midnight/">Nobody Survives Midnight</a><a href="../press.html">Press</a></nav>
+  </header>
+  <main>
+    <section class="world rain" data-scene>
+      <div class="still"><img src="../assets/infect-everything-key-art.webp" alt="" width="1536" height="864" fetchpriority="high"></div>
+      <div class="say">
+        <h1><span>Infect</span> <span>Everything</span></h1>
+        <p>It starts with one bite. Choose where Patient Zero appears and watch a single zombie become a horde.</p>
+        <div class="acts"><a class="go" href="#outbreak">Place Patient Zero</a></div>
+        <small class="note">In development. Concept art, not gameplay.</small>
       </div>
+    </section>
+    <div data-after-worlds>
+    <section class="desk" id="outbreak" aria-labelledby="t-map" data-outbreak>
+      <header>
+        <h2 id="t-map">New York, 1950s. Everybody is on the way home.</h2>
+        <p class="ask" data-prompt>Every dot is somebody on the street.</p>
+      </header>
+      <div class="sheet">
+        <img src="../assets/infect-block-map.webp" alt="Illustrated street plan of the Lower East Side" width="1600" height="900" loading="lazy">
+        <canvas class="stain" aria-hidden="true"></canvas>
+        <canvas class="crowd" aria-hidden="true"></canvas>
+      </div>
+      <div class="tally">
+        <p class="hour" data-clock>11:26 pm</p>
+        <p><b data-bitten>0</b> bitten</p>
+        <p><b data-left>720</b> still walking</p>
+        <button class="go" type="button" data-start>Pick a street for me</button>
+      </div>
+      <p class="sr" aria-live="polite" data-said></p>
+      <p class="fine">A small browser toy on our illustrated map. It is not the game.</p>
+    </section>
+    <section class="street" aria-labelledby="t-street">
+      <img src="../assets/infect-noir-console.webp" alt="A lone figure under a street lamp on a wet New York street, seen past an old radio set" width="1600" height="900" loading="lazy">
+      <div>
+        <h2 id="t-street">Then go down and look.</h2>
+        <p>Follow the outbreak from above or drop to street level. Each newly turned zombie goes looking for its next bite.</p>
+        <small class="note">Concept art, not gameplay.</small>
+      </div>
+    </section>
+    <a class="nextstop night-next" href="../nobody-survives-midnight/">
+      <img src="../assets/endstation-bahnsteig.webp" alt="" width="1600" height="900" loading="lazy">
+      <span><time>12:00 am</time><strong>Nobody Survives Midnight</strong></span>
+    </a>
     </div>
-    <footer class="noir-footer"><a href="../#games">Back to the TV</a><span>In development</span><a href="../impressum.html">Impressum &amp; Privacy</a></footer>
   </main>
-  <script data-studio-menu>
-  (() => {
-    const menu=document.querySelector('[data-noir]');
-    const tabs=[...menu.querySelectorAll('[data-tab]')];
-    const views=[...menu.querySelectorAll('[data-view]')];
-    const list=menu.querySelector('[data-tabs]');
-    list.setAttribute('role','tablist');
-    list.setAttribute('aria-orientation','vertical');
-    list.setAttribute('aria-label','Infect Everything views');
-    tabs.forEach(tab=>{tab.id=tab.dataset.tab+'-tab';tab.setAttribute('role','tab');tab.setAttribute('aria-controls',tab.dataset.tab);});
-    views.forEach(view=>{view.setAttribute('role','tabpanel');view.setAttribute('aria-labelledby',view.dataset.view+'-tab');view.tabIndex=0;});
-    function show(i,focus){
-      const name=tabs[i].dataset.tab;
-      menu.dataset.active=name;
-      tabs.forEach((tab,k)=>{tab.setAttribute('aria-selected',String(k===i));tab.tabIndex=k===i?0:-1;});
-      views.forEach(view=>view.hidden=view.dataset.view!==name);
-      if(focus)tabs[i].focus({preventScroll:true});
-    }
-    tabs.forEach((tab,i)=>{
-      tab.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();show(i);}});
-      tab.addEventListener('keydown',e=>{
-        let next;
-        if(e.key==='ArrowDown'||e.key==='ArrowRight')next=(i+1)%tabs.length;
-        if(e.key==='ArrowUp'||e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
-        if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(e.key===' ')next=i;
-        if(next!==undefined){e.preventDefault();show(next,true);}
-      });
-    });
-    const incoming=tabs.findIndex(tab=>location.hash==='#'+tab.dataset.tab);
-    show(Math.max(0,incoming));
-  })();
-  </script>
+  <footer class="foot" style="--deep-foot:#0b0d0c">
+    <div class="wide">
+      <a href="../"><img src="../assets/studio/logo-light.webp" alt="Kleinod Games" width="640" height="240" loading="lazy"></a>
+      <nav aria-label="Studio">
+        <a href="../kaperfahrt/">Kaperfahrt</a><a href="../infect-everything/">Infect Everything</a><a href="../nobody-survives-midnight/">Nobody Survives Midnight</a><a href="../press.html">Press kit</a><a href="mailto:kleinodgames@gmail.com">Contact</a><a href="../impressum.html">Impressum &amp; Privacy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/js/world.js" defer></script>
+  <script src="../assets/js/outbreak.js" defer></script>
 </body>
 </html>
