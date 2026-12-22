@@ -1,0 +1,829 @@
+# Example Game: Launch Check findings for your coding agent
+
+Paste this file into your coding agent (Claude Code, Cursor, Copilot, ...) and ask it to work through the problems in order.
+Each problem lists where it happened and the evidence we recorded. Build tested: 1234567.
+
+> Example file for a made-up game. All findings are invented.
+
+## Prompt
+
+```text
+You are working on the PC game Example Game. A compatibility test of the Windows build 1234567 on 6 hardware setups found the problems below. Fix them in this order.
+
+1. Crash when the weather changes to a storm (GeForce RTX 30 generation)
+   What we saw: The game closed with an access violation (0xC0000005) inside ExampleGame.exe 3:32 into play, right after the weather turned into a storm. The last lines of the game log show the switch to the storm (rain shader, 4096 particles) and directly after it a missing texture. The other five setups went through the same storm without a crash.
+   Likely fix: Make sure every texture the storm effect uses is loaded before the effect starts, and skip the effect for a frame instead of passing an empty texture to the renderer. Reproduce by forcing a storm right after starting a new game.
+
+2. Stutters on the entry setup (GeForce GTX 16 / RTX 20 generation)
+   What we saw: Setup A averaged 41 fps, but its slowest 1% of frames ran below 30 fps and 16 single frames took longer than 50 ms. That is playable, but the hitches are visible.
+   Likely fix: Find out what runs inside a single frame during play: shader compilation and loading are the usual causes. Compile shaders while the loading screen is shown and spread loading over several frames.
+
+3. Tooltip cut off at the right edge of the screen (All setups (1080p and 1366×768))
+   What we saw: A tooltip near the right edge of the screen is cut off, so part of its text cannot be read. It happened at 1920×1080 on Setup A and again at 1366×768 on Setup D, so it is a layout problem, not a hardware one.
+   Likely fix: Keep tooltips inside the visible area: open them to the left when there is not enough room on the right.
+
+4. Button prompts show keyboard keys when playing with a controller (Players with a controller)
+   What we saw: Menus and gameplay reacted to the controller, but the on-screen prompts kept showing keyboard keys (for example "Press E").
+   Likely fix: Track the last used input device and switch the prompt icons when a controller button or stick is used.
+
+5. Key bindings are written into the install folder (All setups)
+   What we saw: On every setup the game created keybinds.cfg in its install folder. It is lost when the game is reinstalled.
+   Likely fix: Write the file to the same folder as the saved games instead of next to the executable.
+
+For each problem:
+- Find the cause in the code before changing anything. Search for the systems named above and read them first.
+- Make the smallest change that fixes the cause. Do not refactor unrelated code.
+- Add a guard or log line where the failure happened, so it shows up clearly if it comes back.
+- Tell me how to reproduce the problem and how to check that it is fixed.
+
+The evidence (Windows error report, game log, frame data) is in the file Example-Game-coding-agent.md. Ask me if something is unclear instead of guessing.
+```
+
+## Problems, most important first
+
+### 1. Crash when the weather changes to a storm
+Where: Setup B (GeForce RTX 30 generation)
+
+The game closed with an access violation (0xC0000005) inside ExampleGame.exe 3:32 into play, right after the weather turned into a storm. The last lines of the game log show the switch to the storm (rain shader, 4096 particles) and directly after it a missing texture. The other five setups went through the same storm without a crash.
+
+Suggested fix: Make sure every texture the storm effect uses is loaded before the effect starts, and skip the effect for a frame instead of passing an empty texture to the renderer. Reproduce by forcing a storm right after starting a new game.
+
+Windows error report:
+```
+Faulting application name: ExampleGame.exe, version: 0.9.2.0, time stamp: 0x00000000 Faulting module name: ExampleGame.exe, version: 0.9.2.0, time stamp: 0x00000000 Exception code: 0xc0000005 Fault offset: 0x0000000002a3f1c4 Faulting process id: 0x1a5c
+```
+
+Game log, last lines before the crash:
+```
+Example Game 0.9.2, renderer Direct3D 12, device NVIDIA A10G
+[menu] new game
+[world] level_02 loaded in 6.1 s
+[weather] clear -> wind
+[weather] wind -> storm (rain shader, 4096 particles)
+ERROR: texture 'rain_ripple' is null
+   at: texture_get_rd (renderer/texture_storage.cpp:1712)
+Unhandled exception: 0xC0000005 (access violation)
+-- end of log --
+```
+
+### 2. Stutters on the entry setup
+Where: Setup A (GeForce GTX 16 / RTX 20 generation)
+
+Setup A averaged 41 fps, but its slowest 1% of frames ran below 30 fps and 16 single frames took longer than 50 ms. That is playable, but the hitches are visible.
+
+Suggested fix: Find out what runs inside a single frame during play: shader compilation and loading are the usual causes. Compile shaders while the loading screen is shown and spread loading over several frames.
+
+### 3. Tooltip cut off at the right edge of the screen
+Where: Setup A (GeForce GTX 16 / RTX 20 generation), Setup D (GeForce RTX 50 generation)
+
+A tooltip near the right edge of the screen is cut off, so part of its text cannot be read. It happened at 1920×1080 on Setup A and again at 1366×768 on Setup D, so it is a layout problem, not a hardware one.
+
+Suggested fix: Keep tooltips inside the visible area: open them to the left when there is not enough room on the right.
+
+### 4. Button prompts show keyboard keys when playing with a controller
+Where: Setup D (GeForce RTX 50 generation)
+
+Menus and gameplay reacted to the controller, but the on-screen prompts kept showing keyboard keys (for example "Press E").
+
+Suggested fix: Track the last used input device and switch the prompt icons when a controller button or stick is used.
+
+### 5. Key bindings are written into the install folder
+Where: Setup A (GeForce GTX 16 / RTX 20 generation), Setup B (GeForce RTX 30 generation), Setup C (GeForce RTX 40 generation), Setup D (GeForce RTX 50 generation), Setup E (Radeon RX 6000 generation), Setup F (Radeon RX 7000 generation)
+
+On every setup the game created keybinds.cfg in its install folder. It is lost when the game is reinstalled.
+
+Suggested fix: Write the file to the same folder as the saved games instead of next to the executable.
+
+Windows error report:
+```
+Faulting application name: ExampleGame.exe, version: 0.9.2.0, time stamp: 0x00000000 Faulting module name: ExampleGame.exe, version: 0.9.2.0, time stamp: 0x00000000 Exception code: 0xc0000005 Fault offset: 0x0000000002a3f1c4 Faulting process id: 0x1a5c
+```
+
+Game log, last lines before the crash:
+```
+Example Game 0.9.2, renderer Direct3D 12, device NVIDIA A10G
+[menu] new game
+[world] level_02 loaded in 6.1 s
+[weather] clear -> wind
+[weather] wind -> storm (rain shader, 4096 particles)
+ERROR: texture 'rain_ripple' is null
+   at: texture_get_rd (renderer/texture_storage.cpp:1712)
+Unhandled exception: 0xC0000005 (access violation)
+-- end of log --
+```
+
+## Machine-readable summary
+
+```json
+{
+  "game": "Example Game",
+  "appid": "000000",
+  "report": "example-20261204-131500",
+  "fictitious": true,
+  "setups": [
+    {
+      "setup": "A",
+      "gpuGeneration": "GeForce GTX 16 / RTX 20 generation",
+      "gpu": "NVIDIA T4",
+      "threads": 8,
+      "ramGB": 7.6,
+      "os": "Windows 10 22H2",
+      "status": "ok",
+      "started": true,
+      "reachedGameplay": true,
+      "crash": false,
+      "freeze": false,
+      "playedS": 300,
+      "exitCode": null,
+      "closes": 7,
+      "crashesWhenClosed": 0,
+      "closeExitCodes": [],
+      "fps": {
+        "frames": 12174,
+        "seconds": 300.0,
+        "avg": 40.6,
+        "medianMs": 24.12,
+        "low1": 25.9,
+        "low01": 14.3,
+        "stutters": 16,
+        "longestMs": 136.0
+      },
+      "altTab": {
+        "done": true,
+        "exited": false,
+        "responding": true,
+        "brightnessBefore": 88.4,
+        "brightnessAfter": 87.9,
+        "picture": true,
+        "note": ""
+      },
+      "saveLoad": {
+        "tried": true,
+        "saved": true,
+        "loadTried": true,
+        "loaded": true,
+        "samePlace": true,
+        "crashedWhileLoading": false
+      },
+      "sound": {
+        "device": true,
+        "devices": [
+          "Speakers (Virtual Audio Device)"
+        ],
+        "peakMax": 0.525,
+        "plays": true
+      },
+      "files": {
+        "userData": [
+          "%USERPROFILE%\\AppData\\LocalLow\\ExampleStudio\\ExampleGame"
+        ],
+        "installDirWrites": [
+          "keybinds.cfg"
+        ]
+      },
+      "specialConditions": {
+        "offline": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        },
+        "nosound": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        },
+        "regional-de-DE": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        },
+        "regional-tr-TR": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        },
+        "settings_low": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 94.8,
+          "fps": {
+            "frames": 3226,
+            "seconds": 45.0,
+            "avg": 71.7,
+            "medianMs": 13.86,
+            "low1": 57.0,
+            "low01": 52.6,
+            "stutters": 3,
+            "longestMs": 85.4
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "setup": "B",
+      "gpuGeneration": "GeForce RTX 30 generation",
+      "gpu": "NVIDIA A10G",
+      "threads": 12,
+      "ramGB": 15.6,
+      "os": "Windows 11 24H2",
+      "status": "crash",
+      "started": true,
+      "reachedGameplay": true,
+      "crash": true,
+      "freeze": false,
+      "playedS": 212,
+      "exitCode": -1073741819,
+      "closes": 2,
+      "crashesWhenClosed": 0,
+      "closeExitCodes": [],
+      "fps": {
+        "frames": 22245,
+        "seconds": 212.0,
+        "avg": 104.9,
+        "medianMs": 9.3,
+        "low1": 75.3,
+        "low01": 70.4,
+        "stutters": 3,
+        "longestMs": 123.8
+      },
+      "altTab": {
+        "done": true,
+        "exited": false,
+        "responding": true,
+        "brightnessBefore": 84.0,
+        "brightnessAfter": 83.1,
+        "picture": true,
+        "note": ""
+      },
+      "saveLoad": {
+        "tried": false,
+        "saved": false,
+        "loadTried": false,
+        "loaded": false,
+        "samePlace": false,
+        "crashedWhileLoading": false
+      },
+      "sound": {
+        "device": true,
+        "devices": [
+          "Speakers (Virtual Audio Device)"
+        ],
+        "peakMax": 0.591,
+        "plays": true
+      },
+      "files": {
+        "userData": [
+          "%USERPROFILE%\\AppData\\LocalLow\\ExampleStudio\\ExampleGame"
+        ],
+        "installDirWrites": [
+          "keybinds.cfg"
+        ]
+      },
+      "specialConditions": {
+        "offline": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "setup": "C",
+      "gpuGeneration": "GeForce RTX 40 generation",
+      "gpu": "NVIDIA L4",
+      "threads": 12,
+      "ramGB": 15.6,
+      "os": "Windows 11 24H2",
+      "status": "ok",
+      "started": true,
+      "reachedGameplay": true,
+      "crash": false,
+      "freeze": false,
+      "playedS": 300,
+      "exitCode": null,
+      "closes": 3,
+      "crashesWhenClosed": 0,
+      "closeExitCodes": [],
+      "fps": {
+        "frames": 24391,
+        "seconds": 300.0,
+        "avg": 81.3,
+        "medianMs": 12.01,
+        "low1": 56.5,
+        "low01": 51.8,
+        "stutters": 4,
+        "longestMs": 129.0
+      },
+      "altTab": {
+        "done": true,
+        "exited": false,
+        "responding": true,
+        "brightnessBefore": 88.4,
+        "brightnessAfter": 87.9,
+        "picture": true,
+        "note": ""
+      },
+      "saveLoad": {
+        "tried": true,
+        "saved": true,
+        "loadTried": true,
+        "loaded": true,
+        "samePlace": true,
+        "crashedWhileLoading": false
+      },
+      "sound": {
+        "device": true,
+        "devices": [
+          "Speakers (Virtual Audio Device)"
+        ],
+        "peakMax": 0.463,
+        "plays": true
+      },
+      "files": {
+        "userData": [
+          "%USERPROFILE%\\AppData\\LocalLow\\ExampleStudio\\ExampleGame"
+        ],
+        "installDirWrites": [
+          "keybinds.cfg"
+        ]
+      },
+      "specialConditions": {
+        "offline": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "setup": "D",
+      "gpuGeneration": "GeForce RTX 50 generation",
+      "gpu": "NVIDIA RTX PRO 6000",
+      "threads": 16,
+      "ramGB": 31.6,
+      "os": "Windows 11 24H2",
+      "status": "ok",
+      "started": true,
+      "reachedGameplay": true,
+      "crash": false,
+      "freeze": false,
+      "playedS": 300,
+      "exitCode": null,
+      "closes": 11,
+      "crashesWhenClosed": 0,
+      "closeExitCodes": [],
+      "fps": {
+        "frames": 48845,
+        "seconds": 300.0,
+        "avg": 162.8,
+        "medianMs": 5.98,
+        "low1": 116.4,
+        "low01": 107.4,
+        "stutters": 2,
+        "longestMs": 139.9
+      },
+      "altTab": {
+        "done": true,
+        "exited": false,
+        "responding": true,
+        "brightnessBefore": 88.4,
+        "brightnessAfter": 87.9,
+        "picture": true,
+        "note": ""
+      },
+      "saveLoad": {
+        "tried": true,
+        "saved": true,
+        "loadTried": true,
+        "loaded": true,
+        "samePlace": true,
+        "crashedWhileLoading": false
+      },
+      "sound": {
+        "device": true,
+        "devices": [
+          "Speakers (Virtual Audio Device)"
+        ],
+        "peakMax": 0.438,
+        "plays": true
+      },
+      "files": {
+        "userData": [
+          "%USERPROFILE%\\AppData\\LocalLow\\ExampleStudio\\ExampleGame"
+        ],
+        "installDirWrites": [
+          "keybinds.cfg"
+        ]
+      },
+      "specialConditions": {
+        "offline": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        },
+        "res-1366x768": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": {
+            "frames": 10707,
+            "seconds": 45.0,
+            "avg": 237.9,
+            "medianMs": 4.2,
+            "low1": 200.6,
+            "low01": 190.2,
+            "stutters": 1,
+            "longestMs": 58.8
+          },
+          "issues": [
+            "Tooltip text is cut off at the right edge of the screen"
+          ]
+        },
+        "res-1920x1200": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": {
+            "frames": 7284,
+            "seconds": 45.0,
+            "avg": 161.9,
+            "medianMs": 6.16,
+            "low1": 135.9,
+            "low01": 130.2,
+            "stutters": 1,
+            "longestMs": 65.5
+          },
+          "issues": []
+        },
+        "res-2560x1440": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": {
+            "frames": 5754,
+            "seconds": 45.0,
+            "avg": 127.9,
+            "medianMs": 7.81,
+            "low1": 107.8,
+            "low01": 102.4,
+            "stutters": 1,
+            "longestMs": 65.8
+          },
+          "issues": []
+        },
+        "res-2560x1600": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": {
+            "frames": 5307,
+            "seconds": 45.0,
+            "avg": 117.9,
+            "medianMs": 8.47,
+            "low1": 99.9,
+            "low01": 94.1,
+            "stutters": 1,
+            "longestMs": 69.4
+          },
+          "issues": []
+        },
+        "res-3440x1440": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": {
+            "frames": 4538,
+            "seconds": 45.0,
+            "avg": 100.8,
+            "medianMs": 9.89,
+            "low1": 85.1,
+            "low01": 81.5,
+            "stutters": 1,
+            "longestMs": 79.6
+          },
+          "issues": []
+        },
+        "res-3840x2160": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": {
+            "frames": 2826,
+            "seconds": 45.0,
+            "avg": 62.8,
+            "medianMs": 15.93,
+            "low1": 53.6,
+            "low01": 51.1,
+            "stutters": 1,
+            "longestMs": 78.0
+          },
+          "issues": []
+        },
+        "controller": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 76.8,
+          "fps": null,
+          "issues": []
+        },
+        "settings_high": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 94.8,
+          "fps": {
+            "frames": 6321,
+            "seconds": 45.0,
+            "avg": 140.4,
+            "medianMs": 7.11,
+            "low1": 116.3,
+            "low01": 109.9,
+            "stutters": 1,
+            "longestMs": 78.6
+          },
+          "issues": []
+        }
+      }
+    },
+    {
+      "setup": "E",
+      "gpuGeneration": "Radeon RX 6000 generation",
+      "gpu": "AMD Radeon Pro V620",
+      "threads": 16,
+      "ramGB": 15.6,
+      "os": "Windows 11 24H2",
+      "status": "ok",
+      "started": true,
+      "reachedGameplay": true,
+      "crash": false,
+      "freeze": false,
+      "playedS": 300,
+      "exitCode": null,
+      "closes": 3,
+      "crashesWhenClosed": 0,
+      "closeExitCodes": [],
+      "fps": {
+        "frames": 22186,
+        "seconds": 300.0,
+        "avg": 74.0,
+        "medianMs": 13.21,
+        "low1": 51.8,
+        "low01": 46.6,
+        "stutters": 4,
+        "longestMs": 130.2
+      },
+      "altTab": {
+        "done": true,
+        "exited": false,
+        "responding": true,
+        "brightnessBefore": 88.4,
+        "brightnessAfter": 87.9,
+        "picture": true,
+        "note": ""
+      },
+      "saveLoad": {
+        "tried": true,
+        "saved": true,
+        "loadTried": true,
+        "loaded": true,
+        "samePlace": true,
+        "crashedWhileLoading": false
+      },
+      "sound": {
+        "device": true,
+        "devices": [
+          "Speakers (Virtual Audio Device)"
+        ],
+        "peakMax": 0.472,
+        "plays": true
+      },
+      "files": {
+        "userData": [
+          "%USERPROFILE%\\AppData\\LocalLow\\ExampleStudio\\ExampleGame"
+        ],
+        "installDirWrites": [
+          "keybinds.cfg"
+        ]
+      },
+      "specialConditions": {
+        "offline": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "setup": "F",
+      "gpuGeneration": "Radeon RX 7000 generation",
+      "gpu": "AMD Radeon Pro V710",
+      "threads": 12,
+      "ramGB": 15.6,
+      "os": "Windows 11 24H2",
+      "status": "ok",
+      "started": true,
+      "reachedGameplay": true,
+      "crash": false,
+      "freeze": false,
+      "playedS": 300,
+      "exitCode": null,
+      "closes": 3,
+      "crashesWhenClosed": 0,
+      "closeExitCodes": [],
+      "fps": {
+        "frames": 26617,
+        "seconds": 300.0,
+        "avg": 88.7,
+        "medianMs": 11.01,
+        "low1": 62.3,
+        "low01": 56.4,
+        "stutters": 4,
+        "longestMs": 135.0
+      },
+      "altTab": {
+        "done": true,
+        "exited": false,
+        "responding": true,
+        "brightnessBefore": 88.4,
+        "brightnessAfter": 87.9,
+        "picture": true,
+        "note": ""
+      },
+      "saveLoad": {
+        "tried": true,
+        "saved": true,
+        "loadTried": true,
+        "loaded": true,
+        "samePlace": true,
+        "crashedWhileLoading": false
+      },
+      "sound": {
+        "device": true,
+        "devices": [
+          "Speakers (Virtual Audio Device)"
+        ],
+        "peakMax": 0.589,
+        "plays": true
+      },
+      "files": {
+        "userData": [
+          "%USERPROFILE%\\AppData\\LocalLow\\ExampleStudio\\ExampleGame"
+        ],
+        "installDirWrites": [
+          "keybinds.cfg"
+        ]
+      },
+      "specialConditions": {
+        "offline": {
+          "ok": true,
+          "crash": false,
+          "crashWhenClosed": false,
+          "reachedGameplay": true,
+          "gameplayS": 46.8,
+          "fps": null,
+          "issues": []
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "priority": 1,
+      "title": "Crash when the weather changes to a storm",
+      "setups": [
+        "a10g"
+      ],
+      "severity": "Critical",
+      "effort": "Hours",
+      "when": "Before launch",
+      "action": "Load the storm textures before the effect starts",
+      "detail": "The game closed with an access violation (0xC0000005) inside ExampleGame.exe 3:32 into play, right after the weather turned into a storm. The last lines of the game log show the switch to the storm (rain shader, 4096 particles) and directly after it a missing texture. The other five setups went through the same storm without a crash.",
+      "fix": "Make sure every texture the storm effect uses is loaded before the effect starts, and skip the effect for a frame instead of passing an empty texture to the renderer. Reproduce by forcing a storm right after starting a new game."
+    },
+    {
+      "priority": 2,
+      "title": "Stutters on the entry setup",
+      "setups": [
+        "entry"
+      ],
+      "severity": "Medium",
+      "effort": "Days",
+      "when": "Before launch",
+      "action": "Move shader compilation and loading out of gameplay frames",
+      "detail": "Setup A averaged 41 fps, but its slowest 1% of frames ran below 30 fps and 16 single frames took longer than 50 ms. That is playable, but the hitches are visible.",
+      "fix": "Find out what runs inside a single frame during play: shader compilation and loading are the usual causes. Compile shaders while the loading screen is shown and spread loading over several frames."
+    },
+    {
+      "priority": 3,
+      "title": "Tooltip cut off at the right edge of the screen",
+      "setups": [
+        "entry",
+        "rtx50"
+      ],
+      "severity": "Low",
+      "effort": "Hours",
+      "when": "With the next update",
+      "affects": "All setups (1080p and 1366×768)",
+      "action": "Keep tooltips inside the screen",
+      "detail": "A tooltip near the right edge of the screen is cut off, so part of its text cannot be read. It happened at 1920×1080 on Setup A and again at 1366×768 on Setup D, so it is a layout problem, not a hardware one.",
+      "fix": "Keep tooltips inside the visible area: open them to the left when there is not enough room on the right."
+    },
+    {
+      "priority": 4,
+      "title": "Button prompts show keyboard keys when playing with a controller",
+      "setups": [
+        "rtx50"
+      ],
+      "severity": "Low",
+      "effort": "Days",
+      "when": "Before launch",
+      "affects": "Players with a controller",
+      "action": "Show controller button prompts when a controller is used",
+      "detail": "Menus and gameplay reacted to the controller, but the on-screen prompts kept showing keyboard keys (for example \"Press E\").",
+      "fix": "Track the last used input device and switch the prompt icons when a controller button or stick is used."
+    },
+    {
+      "priority": 5,
+      "title": "Key bindings are written into the install folder",
+      "setups": [
+        "entry",
+        "a10g",
+        "l4",
+        "rtx50",
+        "v620",
+        "v710"
+      ],
+      "severity": "Low",
+      "effort": "Hours",
+      "when": "With the next update",
+      "affects": "All setups",
+      "action": "Save key bindings in the user folder",
+      "detail": "On every setup the game created keybinds.cfg in its install folder. It is lost when the game is reinstalled.",
+      "fix": "Write the file to the same folder as the saved games instead of next to the executable."
+    }
+  ],
+  "systemRequirements": {
+    "os": "Windows 10 or 11, 64-bit",
+    "cpu": "4-core x86-64 processor",
+    "cpuRec": "6-core x86-64 processor",
+    "ramMin": "8 GB RAM",
+    "ramRec": "16 GB RAM",
+    "gpuMin": "GeForce GTX 16 / RTX 20 series (e.g. GeForce GTX 1660 or RTX 2060) or Radeon RX 6000 series (e.g. Radeon RX 6600) or newer",
+    "gpuRec": "GeForce RTX 40 series (e.g. GeForce RTX 4060) or Radeon RX 6000 series (e.g. Radeon RX 6600) or newer",
+    "vramMin": "4 GB video memory",
+    "vramRec": "6 GB video memory",
+    "directx": null,
+    "storage": "6 GB available space"
+  }
+}
+```

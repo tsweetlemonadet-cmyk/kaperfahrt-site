@@ -8,6 +8,7 @@ Static English studio homepage and three separate game pages. No build step or r
 | `/kaperfahrt/` | Existing Kaperfahrt landing page, trailer and Steam links |
 | `/infect-everything/` | Infect Everything introduction |
 | `/nobody-survives-midnight/` | Nobody Survives Midnight introduction |
+| `/launch-check/` | Launch Check service page with example report, terms and privacy |
 | `/press.html` | Kaperfahrt press kit, retained at its existing address |
 | `/games-like-sid-meiers-pirates.html` | Kaperfahrt comparison article, retained at its existing address |
 | `/impressum.html` | Existing legal and privacy notice |
