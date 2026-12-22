@@ -2,83 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nobody Survives Midnight, Kleinod Games</title>
   <meta name="description" content="Scavenge across a harsh desert and build what you need to survive in a world where the dead don’t stay down.">
   <link rel="canonical" href="https://kleinodgames.com/nobody-survives-midnight/">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="../assets/studio.css">
-  <link rel="stylesheet" href="../assets/endstation.css">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1c1230">
+  <link rel="preload" as="font" href="../assets/fonts/alegreya-sans-500.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nobody Survives Midnight">
-  <meta property="og:description" content="Scavenge and build in a hostile world where the dead don’t stay down.">
+  <meta property="og:title" content="Nobody Survives Midnight, Kleinod Games">
+  <meta property="og:description" content="Scavenge across a harsh desert and build what you need to survive in a world where the dead don’t stay down.">
   <meta property="og:url" content="https://kleinodgames.com/nobody-survives-midnight/">
   <meta property="og:image" content="https://kleinodgames.com/assets/endstation-bahnsteig.webp">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="midnight endstation-page">
-  <a class="skip" href="#station-views">Skip to station views</a>
-  <main class="endstation" id="main" data-endstation>
-    <div class="endstation-views" aria-label="Scenes from Endstation 04">
-      <figure class="endstation-view" id="platform" data-view="platform">
-        <img src="../assets/endstation-bahnsteig.webp" width="1600" height="900" alt="Firelight on the sand at Platform 2, next to the blue-lit waiting room at night" fetchpriority="high">
-        <figcaption><span>Endstation 04</span><strong>Platform 2 at night</strong><small>In-game capture</small></figcaption>
-      </figure>
-      <figure class="endstation-view" id="waiting-room" data-view="waiting-room">
-        <img src="../assets/endstation-wartesaal.webp" width="1600" height="900" alt="A warm desk lamp and an open register beside bunks in the dark waiting room" loading="eager">
-        <figcaption><span>Endstation 04</span><strong>The waiting room</strong><small>In-game capture</small></figcaption>
-      </figure>
-      <figure class="endstation-view" id="workshop" data-view="workshop">
-        <img src="../assets/endstation-werkstatt.webp" width="1600" height="900" alt="Tools on a workbench beneath a tall window in Nadja’s workshop" loading="eager">
-        <figcaption><span>Endstation 04</span><strong>Nadja’s workshop</strong><small>In-game capture</small></figcaption>
-      </figure>
-    </div>
-    <header class="station-wayfinding">
-      <a href="../#games">Back to the TV</a>
-      <p>In development</p>
-    </header>
-    <section class="endstation-entry" aria-labelledby="nsm-title">
-      <h1 id="nsm-title">Nobody Survives <em>Midnight</em></h1>
-      <p>Scavenge, build shelter, and try to make it through the night.</p>
+<body class="n">
+  <a class="skip" href="#endstation">Skip to Endstation 04</a>
+  <canvas data-world="2" data-assets="../assets/" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="mark" href="../"><img src="../assets/studio/logo-light.webp" alt="Kleinod Games" width="640" height="240"></a>
+    <nav aria-label="Main"><a href="../kaperfahrt/">Kaperfahrt</a><a href="../infect-everything/">Infect Everything</a><a href="../nobody-survives-midnight/" aria-current="page">Nobody Survives Midnight</a><a href="../press.html">Press</a></nav>
+  </header>
+  <main>
+    <section class="world night" data-scene>
+      <div class="still"><img src="../assets/nobody-survives-midnight-key-art.webp" alt="" width="1536" height="864" fetchpriority="high"></div>
+      <div class="say">
+        <h1><span>Nobody</span> <span>Survives</span> <span>Midnight</span></h1>
+        <p>Scavenge across a harsh desert and build what you need to survive in a world where the dead don’t stay down.</p>
+        <div class="acts"><a class="go" href="#endstation">Get to the station</a></div>
+        <small class="note">In development. Concept art, not gameplay.</small>
+      </div>
     </section>
-    <footer class="endstation-bottom">
-      <nav id="station-views" class="endstation-switch" aria-label="Views of Endstation 04">
-        <a href="#platform" data-tab="platform">Platform 2</a>
-        <a href="#waiting-room" data-tab="waiting-room">Waiting room</a>
-        <a href="#workshop" data-tab="workshop">Workshop</a>
-      </nav>
-      <a href="../impressum.html">Impressum &amp; Privacy</a>
-    </footer>
+    <div data-after-worlds>
+    <section class="station" id="endstation" aria-labelledby="t-end">
+      <header>
+        <h2 id="t-end">Endstation 04</h2>
+        <p>The last stop on the line. Bring a light.</p>
+      </header>
+      <figure id="platform" data-lamp style="--x:18%;--y:72%">
+        <img src="../assets/endstation-bahnsteig.webp" alt="Firelight on the sand at Platform 2, next to the blue-lit waiting room at night" width="1600" height="900" loading="lazy">
+        <figcaption><h3>Platform 2</h3><p>A fire on the sand, right beside the tracks.</p></figcaption>
+      </figure>
+      <figure id="waiting-room" data-lamp style="--x:38%;--y:62%">
+        <img src="../assets/endstation-wartesaal.webp" alt="A warm desk lamp and an open register beside bunks in the dark waiting room" width="1600" height="900" loading="lazy">
+        <figcaption><h3>The waiting room</h3><p>Bunks along the wall and an open register on the desk.</p></figcaption>
+      </figure>
+      <figure id="workshop" data-lamp style="--x:52%;--y:52%">
+        <img src="../assets/endstation-werkstatt.webp" alt="Tools on a workbench beneath a tall window in Nadja’s workshop" width="1600" height="900" loading="lazy">
+        <figcaption><h3>Nadja’s workshop</h3><p>Tools on the bench, a can of oil below it.</p></figcaption>
+      </figure>
+      <p class="fine">In-game captures. The game is in development.</p>
+    </section>
+    <a class="nextstop dawn-next" href="../kaperfahrt/">
+      <img src="../assets/worlds/sunset.webp" srcset="../assets/worlds/sunset-s.webp 1200w, ../assets/worlds/sunset.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" loading="lazy">
+      <span><time>Out now on Steam</time><strong>Kaperfahrt</strong></span>
+    </a>
+    </div>
   </main>
-  <script data-studio-menu>
-  (() => {
-    const stage=document.querySelector('[data-endstation]');
-    const tabs=[...stage.querySelectorAll('[data-tab]')];
-    const views=[...stage.querySelectorAll('[data-view]')];
-    const nav=stage.querySelector('#station-views');
-    nav.setAttribute('role','tablist');
-    nav.setAttribute('aria-orientation','horizontal');
-    tabs.forEach(tab=>{tab.id=tab.dataset.tab+'-tab';tab.setAttribute('role','tab');tab.setAttribute('aria-controls',tab.dataset.tab);});
-    views.forEach(view=>{view.setAttribute('role','tabpanel');view.setAttribute('aria-labelledby',view.dataset.view+'-tab');});
-    function show(i,focus=false){
-      const name=tabs[i].dataset.tab;
-      stage.dataset.active=name;
-      tabs.forEach((tab,k)=>{tab.setAttribute('aria-selected',String(k===i));tab.tabIndex=k===i?0:-1;});
-      views.forEach(view=>view.hidden=view.dataset.view!==name);
-      if(focus)tabs[i].focus({preventScroll:true});
-    }
-    tabs.forEach((tab,i)=>{
-      tab.addEventListener('click',event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();show(i);}});
-      tab.addEventListener('keydown',event=>{
-        let next;
-        if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(i+1)%tabs.length;
-        if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(i+tabs.length-1)%tabs.length;
-        if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(event.key===' ')next=i;
-        if(next!==undefined){event.preventDefault();show(next,true);}
-      });
-    });
-    const direct=tabs.findIndex(tab=>location.hash==='#'+tab.dataset.tab);
-    show(Math.max(0,direct));
-  })();
-  </script>
+  <footer class="foot" style="--deep-foot:#120b1f">
+    <div class="wide">
+      <a href="../"><img src="../assets/studio/logo-light.webp" alt="Kleinod Games" width="640" height="240" loading="lazy"></a>
+      <nav aria-label="Studio">
+        <a href="../kaperfahrt/">Kaperfahrt</a><a href="../infect-everything/">Infect Everything</a><a href="../nobody-survives-midnight/">Nobody Survives Midnight</a><a href="../press.html">Press kit</a><a href="mailto:kleinodgames@gmail.com">Contact</a><a href="../impressum.html">Impressum &amp; Privacy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/js/world.js" defer></script>
+  <script src="../assets/js/lamp.js" defer></script>
 </body>
 </html>

@@ -1,26 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impressum &amp; Datenschutz, Kleinod Games</title>
-<meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Rye&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#2B1A0D;--cream:#F7EDCC;--parchment:#E2D0A4;--sunset:#FFC785}
-  body{background:var(--ink);color:var(--cream);font-family:'Alegreya',Georgia,serif;line-height:1.65;padding:3rem 1.25rem}
-  main{max-width:720px;margin:0 auto}
-  h1,h2{font-family:'Rye',serif;font-weight:400;color:var(--cream)}
-  h1{font-size:1.8rem;margin-bottom:1.2rem}
-  h2{font-size:1.2rem;margin:2rem 0 .6rem}
-  p{margin-bottom:1em;color:var(--parchment)}
-  a{color:var(--sunset)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Impressum &amp; Datenschutz, Kleinod Games</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#f07a1d">
+  <link rel="preload" as="font" href="assets/fonts/alegreya-sans-500.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<main>
-  <h1>Impressum</h1>
+<body class="paper">
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="top" style="color:var(--plum)">
+    <a class="mark" href=""><img src="assets/studio/logo-dark.webp" alt="Kleinod Games" width="640" height="240"></a>
+    <nav aria-label="Main"><a href="kaperfahrt/">Kaperfahrt</a><a href="infect-everything/">Infect Everything</a><a href="nobody-survives-midnight/">Nobody Survives Midnight</a><a href="press.html">Press</a></nav>
+  </header>
+  <main id="main">
+    <header class="lede"><h1>Impressum</h1></header>
+    <article class="prose long">
   <p>Angaben gemäß § 5 DDG</p>
   <p>
     Leon Alexander Dittrich<br>
@@ -31,16 +30,24 @@
   </p>
   <p>Kontakt<br>E-Mail. kleinodgames@gmail.com</p>
   <p>Wirtschafts-Identifikationsnummer gemäß § 139c AO<br>DE464971946-00001</p>
-<p>Verantwortlich für den Inhalt. Leon Alexander Dittrich, Anschrift wie oben.</p>
+  <p>Verantwortlich für den Inhalt. Leon Alexander Dittrich, Anschrift wie oben.</p>
 
   <h2>Datenschutzerklärung</h2>
   <p>Diese Website verwendet keine Cookies, keine Analyse-Werkzeuge und keine Werbedienste. Es werden keine personenbezogenen Daten durch den Betreiber erhoben oder gespeichert.</p>
   <p>Beim Aufruf der Seite verarbeitet der Hosting-Anbieter (GitHub Pages, GitHub Inc.) technisch notwendige Verbindungsdaten wie die IP-Adresse in Server-Logs. Details dazu finden sich in der Datenschutzerklärung von GitHub.</p>
-  <p>Zur Darstellung der Schriften wird Google Fonts eingebunden. Dabei wird die IP-Adresse an Server von Google übertragen. Wer das vermeiden möchte, kann die Seite mit blockierten Drittanbieter-Anfragen nutzen.</p>
+  <p>Die Schriften liegen auf dieser Website selbst. Es werden dafür keine Daten an Dritte übertragen.</p>
   <p>Für den Service Launch Check gilt zusätzlich die <a href="launch-check/privacy.html">Datenschutzerklärung von Launch Check</a> (englisch).</p>
-<p>Links zu externen Seiten wie Steam unterliegen den Datenschutzbestimmungen der jeweiligen Anbieter.</p>
+  <p>Links zu externen Seiten wie Steam unterliegen den Datenschutzbestimmungen der jeweiligen Anbieter.</p>
 
-  <p><a href="./">Zurück zur Startseite</a></p>
-</main>
+    </article>
+  </main>
+  <footer class="foot">
+    <div class="wide">
+      <a href=""><img src="assets/studio/logo-light.webp" alt="Kleinod Games" width="640" height="240" loading="lazy"></a>
+      <nav aria-label="Studio">
+        <a href="kaperfahrt/">Kaperfahrt</a><a href="infect-everything/">Infect Everything</a><a href="nobody-survives-midnight/">Nobody Survives Midnight</a><a href="press.html">Press kit</a><a href="mailto:kleinodgames@gmail.com">Contact</a><a href="impressum.html">Impressum &amp; Privacy</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

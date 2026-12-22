@@ -1,17 +1,32 @@
 # Kleinod Games website
 
-Static English studio homepage and three separate game pages. No build step or runtime dependencies.
+English studio homepage and three game pages. No build step or runtime dependencies.
 
 | Route | Content |
 | --- | --- |
-| `/` | Studio and game directory |
-| `/kaperfahrt/` | Existing Kaperfahrt landing page, trailer and Steam links |
-| `/infect-everything/` | Infect Everything introduction |
-| `/nobody-survives-midnight/` | Nobody Survives Midnight introduction |
-| `/launch-check/` | Launch Check service page with example report, terms and privacy |
+| `/` | One evening, three games: a full-screen scene per game, then studio and news |
+| `/kaperfahrt/` | Kaperfahrt with trailer, the 23 captains, roadmap and Steam links |
+| `/infect-everything/` | Infect Everything, with a small browser toy on the illustrated map |
+| `/nobody-survives-midnight/` | Nobody Survives Midnight and the three Endstation 04 captures |
+| `/launch-check/` | Launch Check service page with example report, terms and privacy. Uses its own `assets/launch-check.css` |
 | `/press.html` | Kaperfahrt press kit, retained at its existing address |
 | `/games-like-sid-meiers-pirates.html` | Kaperfahrt comparison article, retained at its existing address |
-| `/impressum.html` | Existing legal and privacy notice |
+| `/impressum.html` | Legal and privacy notice |
+
+All other pages share `assets/site.css`. Fonts are self-hosted in `assets/fonts`, so no page
+calls a third party. Scripts are optional: without them, without WebGL or with
+reduced motion the pages show still pictures.
+
+| Script | Does |
+| --- | --- |
+| `assets/js/world.js` | Paints the living scenes on one WebGL canvas. Sections marked `data-scene` are the scenes; append `?t=6` to freeze time for screenshots |
+| `assets/js/home.js` | The evening line at the bottom of the homepage |
+| `assets/js/game.js` | Looping clips and the captain picker on the Kaperfahrt page |
+| `assets/js/outbreak.js` | The outbreak toy: people walk the streets, one click bites the first |
+| `assets/js/lamp.js` | The lantern on the Endstation 04 pictures |
+
+To add news to the homepage, copy one of the three entries under "Fresh from the
+shipyard" in `index.html` and drop the oldest.
 
 Run `python -m http.server 8000` from the repository root and open
 `http://localhost:8000` to test links and pages locally. The legacy homepage
